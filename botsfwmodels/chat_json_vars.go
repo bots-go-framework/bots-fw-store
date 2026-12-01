@@ -1,14 +1,15 @@
 package botsfwmodels
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 )
 
 // SetJSONVar marshals value to JSON and stores it under key using SetVar.
 // Returns an error if marshalling fails.
 func SetJSONVar(chat BotChatData, key string, value any) error {
-	b, err := json.Marshal(value)
+	b, err := json.Marshal(value, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return fmt.Errorf("SetJSONVar(%q): failed to marshal value: %w", key, err)
 	}
@@ -24,7 +25,7 @@ func GetJSONVar(chat BotChatData, key string, into any) error {
 	if raw == "" {
 		return nil
 	}
-	if err := json.Unmarshal([]byte(raw), into); err != nil {
+	if err := json.Unmarshal([]byte(raw), into, jsonv1.DefaultOptionsV1()); err != nil {
 		return fmt.Errorf("GetJSONVar(%q): failed to unmarshal value: %w", key, err)
 	}
 	return nil
